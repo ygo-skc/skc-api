@@ -145,6 +145,7 @@ tasks {
         manifest.attributes.apply {
             put("Implementation-Title", archivesBaseName)
             put("Implementation-Version", project.version)
+            put("Enable-Native-Access", "ALL-UNNAMED")
         }
     }
 
