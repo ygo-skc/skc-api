@@ -23,7 +23,7 @@ extra["kotlin-coroutines.version"] = kotlinCoroutineVersion
 
 val archivesBaseName = "skc-api"
 group = "com.rtomyj.skc"
-version = "3.2.6"
+version = "3.3.0"
 
 plugins {
     kotlin("jvm") version "2.5.0"
