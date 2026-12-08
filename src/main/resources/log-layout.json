@@ -1,0 +1,70 @@
+{
+  "timestamp": {
+    "$resolver": "timestamp"
+  },
+  "level": {
+    "$resolver": "level",
+    "field": "name"
+  },
+  "message": {
+    "$resolver": "message",
+    "stringified": true
+  },
+  "logger": {
+    "name": {
+      "$resolver": "logger",
+      "field": "name"
+    },
+    "thread_name": {
+      "$resolver": "thread",
+      "field": "name"
+    }
+  },
+  "network": {
+    "client": {
+      "ip": {
+        "$resolver": "mdc",
+        "key": "reqIp"
+      }
+    }
+  },
+  "http": {
+    "url": {
+      "$resolver": "mdc",
+      "key": "reqPath"
+    },
+    "useragent": {
+      "$resolver": "mdc",
+      "key": "userAgent"
+    },
+    "client_id": {
+      "$resolver": "mdc",
+      "key": "clientID"
+    }
+  },
+  "trace_id": {
+    "$resolver": "mdc",
+    "key": "traceId"
+  },
+  "span_id": {
+    "$resolver": "mdc",
+    "key": "spanId"
+  },
+  "error": {
+    "kind": {
+      "$resolver": "exception",
+      "field": "className"
+    },
+    "message": {
+      "$resolver": "exception",
+      "field": "message"
+    },
+    "stack": {
+      "$resolver": "exception",
+      "field": "stackTrace",
+      "stackTrace": {
+        "stringified": true
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@
         {
           "name": "STD_Out",
           "PatternLayout": {
-            "pattern": "%highlight{%level:} %highlight{%m} • MDC[reqIp=%X{reqIp}, reqPath=%X{reqPath}, reqUUID=%X{reqUUID}, clientID=%X{clientID}, userAgent=%X{userAgent}] • %l • %d{MM/dd/YYYY HH:mm:ss.SS} %n",
+            "pattern": "%highlight{%level:} %highlight{%m} • MDC[reqIp=%X{reqIp}, reqPath=%X{reqPath}, traceId=%X{traceId}, spanId=%X{spanId}, clientID=%X{clientID}, userAgent=%X{userAgent}] • %l • %d{MM/dd/YYYY HH:mm:ss.SS} %n",
             "disableAnsi": false
           }
         },
@@ -26,19 +26,8 @@
         },
         {
           "name": "STD_Out_JSON",
-          "JSONLayout": {
-            "compact": true,
-            "eventEol": true,
-            "properties": true,
-            "stacktraceAsString": true,
-            "locationInfo": false,
-            "objectMessageAsJsonObject": true,
-            "KeyValuePair": [
-              {
-                "key": "timestamp",
-                "value": "$${date:MM/dd/YYYY HH:mm:ss.SS}"
-              }
-            ]
+          "JsonTemplateLayout": {
+            "eventTemplateUri": "classpath:log-layout.json"
           }
         }
       ]

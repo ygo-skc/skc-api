@@ -50,7 +50,6 @@ class RequestFilterTest {
 
         // verify
         assertNotNull(mdc["reqPath"])
-        assertNotNull(mdc["reqUUID"])
         assertNotNull(mdc["clientID"])
         assertNotNull(mdc["userAgent"])
 
@@ -74,7 +73,6 @@ class RequestFilterTest {
 
         // verify
         assertNotNull(mdc["reqPath"])
-        assertNotNull(mdc["reqUUID"])
         assertNotNull(mdc["clientID"])
         assertNotNull(mdc["userAgent"])
 

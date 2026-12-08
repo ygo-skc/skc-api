@@ -118,6 +118,8 @@ dependencies {
 
     implementation("org.slf4j:slf4j-api:$slf4jVersion")
     implementation("io.micrometer:context-propagation:$contextPropagationVersion") // restores MDC across Reactor thread hops
+    implementation("org.springframework.boot:spring-boot-micrometer-tracing-opentelemetry:$springBootVersion")
+    implementation("io.micrometer:micrometer-tracing-bridge-otel")
 
     implementation("com.fasterxml.jackson.core:jackson-core:$jacksonCoreVersion")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonKotlinVersion")
@@ -129,6 +131,7 @@ dependencies {
     implementation("com.google.guava:guava:$guavaVersion")
 
     runtimeOnly("org.springframework.boot:spring-boot-starter-log4j2:$springBootVersion")
+    runtimeOnly("org.apache.logging.log4j:log4j-layout-template-json")
     runtimeOnly("org.mariadb.jdbc:mariadb-java-client:$mysqlVersion")
 }
 

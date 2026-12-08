@@ -9,13 +9,18 @@ import org.springframework.web.server.ServerWebExchange
 import org.springframework.web.server.WebFilter
 import org.springframework.web.server.WebFilterChain
 import reactor.core.publisher.Mono
-import java.util.UUID
 
 @Component
 class RequestFilter : WebFilter {
     companion object {
         private const val X_FORWARDED_FOR = "X-Forwarded-For"
         private const val CLIENT_ID_NAME = "CLIENT_ID"
+        private const val REQ_PATH_MDC = "reqPath"
+        private const val CLIENT_ID_MDC = "clientID"
+        private const val USER_AGENT_MDC = "userAgent"
+
+        // keys owned by this filter - propagation restores only these so tracing's traceId/spanId survive thread hops
+        val MDC_KEYS = listOf(CLIENT_IP_MDC, REQ_PATH_MDC, CLIENT_ID_MDC, USER_AGENT_MDC)
 
         /**
          * Builds MDC values for a request. MDC is used to hold useful info that will later be used in logs to better track requests.
@@ -40,13 +45,9 @@ class RequestFilter : WebFilter {
                     clientIP
                         ?.replace("[", "")
                         ?.replace("]", ""),
-                "reqPath" to request.uri.path + queryParams,
-                "reqUUID" to
-                    UUID
-                        .randomUUID()
-                        .toString(),
-                "clientID" to headers.getFirst(CLIENT_ID_NAME),
-                "userAgent" to headers.getFirst(USER_AGENT),
+                REQ_PATH_MDC to request.uri.path + queryParams,
+                CLIENT_ID_MDC to headers.getFirst(CLIENT_ID_NAME),
+                USER_AGENT_MDC to headers.getFirst(USER_AGENT),
             )
         }
     }
