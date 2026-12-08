@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.BanListNewContent
 import com.rtomyj.skc.model.BanListRemovedContent
 import com.rtomyj.skc.service.BanListDiffService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SKCRegex
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
@@ -50,6 +51,7 @@ class BanListDiffController
          * @return Information about the new cards for the specified ban list date.
          */
         @GetMapping(path = ["/{banListStartDate}/new"])
+        @Flow("Ban List Additions")
         @Operation(
             summary =
                 "Retrieve cards that are either newly added to desired ban list or cards that have switched statuses (ie: from forbidden to limited) relative to desired ban list " +
@@ -113,6 +115,7 @@ class BanListDiffController
                 }
 
         @GetMapping(path = ["/{banListStartDate}/removed"])
+        @Flow("Ban List Removals")
         @Operation(
             summary = "Retrieve cards removed from the desired ban list compared to the previous logical ban list (use /api/v1/ban/dates to see a valid list of start dates).",
             tags = [SwaggerConstants.BAN_LIST_TAG_NAME],

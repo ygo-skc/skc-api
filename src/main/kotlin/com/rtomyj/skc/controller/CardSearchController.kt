@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.Card
 import com.rtomyj.skc.model.CardSearchParameters
 import com.rtomyj.skc.service.CardSearchService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
@@ -31,6 +32,7 @@ class CardSearchController
         }
 
         @GetMapping
+        @Flow("Card Search")
         @Operation(
             summary =
                 "Search for a specific set of cards using certain properties. Props don't have to be " +

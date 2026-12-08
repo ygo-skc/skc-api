@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.CardBrowseCriteria
 import com.rtomyj.skc.model.CardBrowseResults
 import com.rtomyj.skc.service.CardBrowseService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
@@ -31,6 +32,7 @@ class CardBrowseController
         }
 
         @GetMapping
+        @Flow("Card Browse")
         @Operation(
             summary = "Fetches cards given a set of criteria (use /api/v1/browse/criteria for valid criteria).",
         )
@@ -106,6 +108,7 @@ class CardBrowseController
         }
 
         @GetMapping("/criteria")
+        @Flow("Card Browse Criteria")
         @Operation(
             summary = "Fetches valid criteria and valid values for each criteria that can be used in browse endpoint.",
         )

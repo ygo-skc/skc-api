@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.exception.SKCException
 import com.rtomyj.skc.model.BanListInstance
 import com.rtomyj.skc.service.BannedCardsService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SKCRegex
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
@@ -56,6 +57,7 @@ class BannedCardsController
          */
         @ResponseBody
         @GetMapping(path = ["{banListStartDate}/cards"])
+        @Flow("Banned Cards")
         @Operation(
             summary = "Retrieves information about a ban list using a valid effective ban list start date (use /api/v1/ban/dates to see a valid list of start dates).",
             tags = [SwaggerConstants.BAN_LIST_TAG_NAME],

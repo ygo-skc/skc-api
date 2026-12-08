@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.StatusResponse
 import com.rtomyj.skc.service.DatabaseStatusService
 import com.rtomyj.skc.service.SuggestionEngineStatusService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.AppConstants
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
@@ -43,6 +44,7 @@ class StatusController
          * @return Status info.
          */
         @GetMapping
+        @Flow("Status")
         @Operation(summary = "Checking status of the API.", tags = [SwaggerConstants.STATUS_CALL_TAG_NAME])
         @ApiResponse(
             responseCode = "200",

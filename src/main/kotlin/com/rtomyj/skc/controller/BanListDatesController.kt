@@ -3,6 +3,7 @@ package com.rtomyj.skc.controller
 import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.BanListDates
 import com.rtomyj.skc.service.BanListDatesService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
@@ -48,6 +49,7 @@ class BanListDatesController
             tags = [SwaggerConstants.BAN_LIST_TAG_NAME],
         )
         @GetMapping
+        @Flow("Ban List Dates")
         fun banListStartDates(
             @RequestParam(
                 name = "format",

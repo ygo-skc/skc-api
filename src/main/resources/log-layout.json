@@ -20,6 +20,12 @@
       "field": "name"
     }
   },
+  "app": {
+    "flow": {
+      "$resolver": "mdc",
+      "key": "appFlow"
+    }
+  },
   "network": {
     "client": {
       "ip": {

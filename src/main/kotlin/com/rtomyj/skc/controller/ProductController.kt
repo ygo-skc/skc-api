@@ -3,6 +3,7 @@ package com.rtomyj.skc.controller
 import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.Product
 import com.rtomyj.skc.service.ProductService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.AppConstants
 import com.rtomyj.skc.util.constant.SKCRegex
 import com.rtomyj.skc.util.constant.SwaggerConstants
@@ -40,6 +41,7 @@ class ProductController
         }
 
         @GetMapping("/{productId}/{locale}")
+        @Flow("Product Info")
         @Operation(summary = "Fetch information about a particular Yu-Gi-Oh! product using product ID given by Konami.")
         @ApiResponse(
             responseCode = "200",

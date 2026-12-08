@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.DatabaseStats
 import com.rtomyj.skc.model.MonsterTypeStats
 import com.rtomyj.skc.service.StatsService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
@@ -36,6 +37,7 @@ class StatsController
 
         @Operation(summary = "Retrieve sum of all unique monster types for a given color of a card.")
         @GetMapping("/card/monster_type/{cardColor}")
+        @Flow("Monster Type Stats")
         @ApiResponse(
             responseCode = "200",
             description = SwaggerConfig.HTTP_200_SWAGGER_MESSAGE,
@@ -71,6 +73,7 @@ class StatsController
         @ApiResponse(responseCode = "422", ref = "unprocessableEntity")
         @ApiResponse(responseCode = "500", ref = "internalServerError")
         @GetMapping
+        @Flow("Database Stats")
         fun databaseStats(): Mono<DatabaseStats> =
             statsService
                 .databaseStats()

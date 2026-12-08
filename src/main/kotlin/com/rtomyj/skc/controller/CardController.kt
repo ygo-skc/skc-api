@@ -4,6 +4,7 @@ import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.exception.SKCException
 import com.rtomyj.skc.model.Card
 import com.rtomyj.skc.service.CardService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.AppConstants
 import com.rtomyj.skc.util.constant.SKCRegex
 import com.rtomyj.skc.util.constant.SwaggerConstants
@@ -56,6 +57,7 @@ class CardController
          * @return Card object as a response.
          */
         @GetMapping("/{cardId}")
+        @Flow("Card Info")
         @Operation(
             summary = "Get information about a specific card.",
         )

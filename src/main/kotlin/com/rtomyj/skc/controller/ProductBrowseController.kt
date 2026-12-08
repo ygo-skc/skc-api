@@ -3,6 +3,7 @@ package com.rtomyj.skc.controller
 import com.rtomyj.skc.config.SwaggerConfig
 import com.rtomyj.skc.model.Products
 import com.rtomyj.skc.service.ProductBrowseService
+import com.rtomyj.skc.util.Flow
 import com.rtomyj.skc.util.constant.SKCRegex
 import com.rtomyj.skc.util.constant.SwaggerConstants
 import com.rtomyj.skc.util.enumeration.ProductType
@@ -37,6 +38,7 @@ class ProductBrowseController
         }
 
         @GetMapping("/{locale}")
+        @Flow("Products By Locale")
         @Operation(summary = "Retrieve all products for a given locale.")
         @ApiResponse(
             responseCode = "200",
@@ -58,6 +60,7 @@ class ProductBrowseController
                 .doOnSubscribe { log.info("Retrieving all products w/ locale: {}", locale) }
 
         @GetMapping("/{productType}/{locale}")
+        @Flow("Products By Type")
         @Operation(summary = "Retrieve products that fit a certain product type and locale.")
         @ApiResponse(
             responseCode = "200",
