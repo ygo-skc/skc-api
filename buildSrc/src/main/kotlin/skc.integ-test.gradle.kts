@@ -3,7 +3,7 @@ plugins {
 }
 
 val cucumberVersion = "8.1.0"
-val restAssuredVersion = "6.3.0"
+val restAssuredVersion = "7.0.0"
 val jacksonVersion = "3.3.0"
 val groovyVersion = "6.0.1"
 val commonsLoggingVersion = "1.4.0"
