@@ -1,6 +1,5 @@
 package com.rtomyj.skc.controller
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.google.common.net.HttpHeaders.X_FORWARDED_FOR
 import com.rtomyj.skc.config.ContextPropagationConfig
 import com.rtomyj.skc.exception.ErrorType
@@ -24,6 +23,7 @@ import org.springframework.core.io.ClassPathResource
 import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.web.reactive.server.WebTestClient
 import reactor.core.publisher.Mono
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 @WebFluxTest(CardController::class)
 @ImportAutoConfiguration(ReactorAutoConfiguration::class) // slice skips it - enables spring.reactor.context-propagation=auto so controller MDC reads work

@@ -1,6 +1,5 @@
 package com.rtomyj.skc.service
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.nhaarman.mockito_kotlin.any
 import com.nhaarman.mockito_kotlin.eq
 import com.rtomyj.skc.config.DispatcherConfig
@@ -23,6 +22,7 @@ import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.context.junit.jupiter.SpringExtension
 import reactor.test.StepVerifier
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import kotlin.test.assertNotNull
 
 @ExtendWith(SpringExtension::class)

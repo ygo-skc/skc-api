@@ -1,6 +1,5 @@
 package com.rtomyj.skc.controller
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.rtomyj.skc.exception.ErrorType
 import com.rtomyj.skc.exception.SKCException
 import com.rtomyj.skc.model.BanListNewContent
@@ -20,6 +19,7 @@ import org.springframework.core.io.ClassPathResource
 import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.web.reactive.server.WebTestClient
 import reactor.core.publisher.Mono
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 @WebFluxTest(BanListDiffController::class)
 @Tag("Controller")

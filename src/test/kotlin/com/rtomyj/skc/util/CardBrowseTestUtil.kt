@@ -1,10 +1,10 @@
 package com.rtomyj.skc.util
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.rtomyj.skc.model.Card
 import com.rtomyj.skc.model.CardBrowseCriteria
 import com.rtomyj.skc.util.constant.TestConstants
 import org.springframework.core.io.ClassPathResource
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 class CardBrowseTestUtil {
     companion object {

@@ -1,6 +1,5 @@
 package com.rtomyj.skc.service
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.nhaarman.mockito_kotlin.eq
 import com.rtomyj.skc.config.DispatcherConfig
 import com.rtomyj.skc.dao.BanListDao
@@ -28,6 +27,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.context.junit.jupiter.SpringExtension
 import reactor.core.publisher.Mono
 import reactor.test.StepVerifier
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 @ExtendWith(SpringExtension::class)
 @ContextConfiguration(classes = [BannedCardsService::class, BanListDiffService::class, DispatcherConfig::class])

@@ -4,9 +4,8 @@ val scalaLibraryVersion = "3.10.1"
 val springBootVersion = "4.2.0"
 val springDocVersion = "3.2.1"
 val mysqlVersion = "4.0.0"
-val jacksonKotlinVersion = "2.23.0"
-val jacksonCoreVersion = "2.23.0"
-val jacksonAnnotationsVersion = "2.21"
+val jacksonKotlinVersion = "3.1.8"
+val jacksonAnnotationsVersion = "2.23"
 val snakeYamlVersion = "2.7"
 val guavaVersion = "33.7.2-jre"
 val kotlinCoroutineVersion = "1.11.0"
@@ -53,12 +52,8 @@ kotlin {
 configurations {
     all {
         resolutionStrategy.eachDependency {
-            if (this.requested.group == "com.fasterxml.jackson.core") {
-                if (this.requested.name == "jackson-annotations") {
-                    this.useVersion(jacksonAnnotationsVersion)
-                } else {
-                    this.useVersion(jacksonCoreVersion)
-                }
+            if (this.requested.group == "com.fasterxml.jackson.core" && this.requested.name == "jackson-annotations") {
+                this.useVersion(jacksonAnnotationsVersion)
             }
             if (this.requested.group == "org.apache.commons" && this.requested.name == "commons-lang3") {
                 this.useVersion(commonLang3Version)
@@ -121,8 +116,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-micrometer-tracing-opentelemetry:$springBootVersion")
     implementation("io.micrometer:micrometer-tracing-bridge-otel")
 
-    implementation("com.fasterxml.jackson.core:jackson-core:$jacksonCoreVersion")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonKotlinVersion")
+    implementation("tools.jackson.module:jackson-module-kotlin:$jacksonKotlinVersion")
     implementation("org.yaml:snakeyaml:$snakeYamlVersion")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$kotlinCoroutineVersion")
